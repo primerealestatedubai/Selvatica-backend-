@@ -860,11 +860,11 @@ var TB=[["C",115],["B",81],["B",85],["A",60],["B",81],["C",112],["B",78],["C",11
 var TP=[["PH A",204],["PH B",150],["PH A",195],["PH A",195],["PH B",109],["PH B",116]];
 var FB=[9,12,13,16,18,20,23,24,27,29,30];
 var SPEC={
- "A":{bed:"1 + optional 2nd",bath:"2",plan:"plan_A.webp",int:"int_A.webp",name:"Model A"},
- "B":{bed:"2",bath:"2",plan:"plan_B.webp",int:"int_B.webp",name:"Model B"},
- "C":{bed:"2 + optional 3rd",bath:"2.5",plan:"plan_C.webp",int:"int_C.webp",name:"Model C"},
- "PH A":{bed:"3 + staff room",bath:"3 incl. guest",plan:"plan_PHA.webp",int:"int_PH.webp",name:"Penthouse A"},
- "PH B":{bed:"2 + office",bath:"3 incl. guest",plan:"plan_PHB.webp",int:"int_PH.webp",name:"Penthouse B"}
+ "A":{bed:"1 + optional 2nd",bath:"2",plan:"plan_A.webp",int:"liv_A.webp",name:"Model A"},
+ "B":{bed:"2",bath:"2",plan:"plan_B.webp",int:"liv_B.webp",name:"Model B"},
+ "C":{bed:"2 + optional 3rd",bath:"2.5",plan:"plan_C.webp",int:"liv_C.webp",name:"Model C"},
+ "PH A":{bed:"3 + staff room",bath:"3 incl. guest",plan:"plan_PHA.webp",int:"liv_A.webp",name:"Penthouse A"},
+ "PH B":{bed:"2 + office",bath:"3 incl. guest",plan:"plan_PHB.webp",int:"liv_A.webp",name:"Penthouse B"}
 };
 var ST={A:"av",R:"re",S:"so"},STN={av:"Available",re:"Reserved",so:"Sold"};
 var U=[],UBY={};
@@ -951,23 +951,37 @@ function drawPlate(u){
   $("#plCap").textContent="Level "+u.lvl+" · "+u.ft+" · "+a+" of "+fl.length+" available";
 }
 function drawTower(u){
-  var W=200,H=300,top=10,lh=(H-20)/38,s='',x0=70,w=70;
-  for(var l=38;l>=1;l--){
-    var y=top+(38-l)*lh,fill="rgba(150,190,215,.10)",st="";
-    if(l<=5){fill="rgba(150,190,215,.06)"}
-    else if(l===6||l>=37){fill="rgba(233,203,165,.22)"}
-    else if(l>=35){fill="rgba(150,190,215,.10)"}
-    else{var fl=U.filter(function(x){return x.lvl===l}),a=fl.filter(function(x){return x.st!=="so"}).length;fill="rgba(95,154,108,"+(0.10+0.75*a/fl.length).toFixed(2)+")"}
-    if(l===u.lvl){fill=u.st==="av"?"#6aa277":u.st==="re"?"#e2c793":"#8a9298";st=' stroke="#f5e3c9" stroke-width="1.2"'}
-    var ww=l<=5?w+24:w,xx=l<=5?x0-12:x0;
-    s+='<rect x="'+xx+'" y="'+y.toFixed(1)+'" width="'+ww+'" height="'+(lh-1).toFixed(1)+'" rx="1" fill="'+fill+'"'+st+'/>';
+  /* traced from the building picture: tower shaft x 137–390, ground y 915, 38 levels of 23.3; podium block on the left, lobby base in front, stepped crown */
+  var G=915,LH=23.3,X0=137,X1=390,s='';
+  function yb(l){return G-(l-1)*LH}
+  s+='<defs><clipPath id="twc"><path d="M'+X0+','+G+' V54 Q'+X0+',46 145,46 H243 V36 Q243,29 251,29 H376 Q390,29 390,43 V'+G+' Z"/></clipPath></defs>';
+  s+='<path d="M'+X0+','+G+' V54 Q'+X0+',46 145,46 H243 V36 Q243,29 251,29 H376 Q390,29 390,43 V'+G+' Z" fill="rgba(150,190,215,.06)" stroke="rgba(200,220,235,.35)" stroke-width="2.5"/>';
+  s+='<g clip-path="url(#twc)">';
+  for(var l=1;l<=38;l++){
+    var y=yb(l)-LH+2.5,fill="rgba(150,190,215,.12)",st="";
+    if(l<=5){fill="rgba(150,190,215,.07)"}
+    else if(l===6||l>=37){fill="rgba(233,203,165,.26)"}
+    else if(l>=35){fill="rgba(150,190,215,.12)"}
+    else{var fl=U.filter(function(x){return x.lvl===l}),a=fl.filter(function(x){return x.st!=="so"}).length;fill="rgba(95,154,108,"+(0.12+0.75*a/fl.length).toFixed(2)+")"}
+    if(l===u.lvl){fill=u.st==="av"?"#6aa277":u.st==="re"?"#e2c793":"#8a9298";st=' stroke="#f5e3c9" stroke-width="3"'}
+    s+='<rect x="'+(X0+3)+'" y="'+y.toFixed(1)+'" width="'+(X1-X0-6)+'" height="'+(LH-3.5).toFixed(1)+'" rx="9" fill="'+fill+'"'+st+'/>';
   }
-  var yy=top+(38-u.lvl)*lh+lh/2;
-  s+='<line x1="'+(x0+w+4)+'" x2="'+(x0+w+22)+'" y1="'+yy+'" y2="'+yy+'" stroke="#f5e3c9"/><text x="'+(x0+w+26)+'" y="'+(yy+4)+'" fill="#f5e3c9" font-size="12" font-family="Jost">Level '+u.lvl+'</text>';
-  s+='<text x="'+(x0-8)+'" y="'+(top+lh*1.5)+'" fill="#e9cba5" font-size="9" text-anchor="end" font-family="Jost">Amenities 37–38</text>';
-  s+='<text x="'+(x0-8)+'" y="'+(top+(38-6)*lh+lh*.8)+'" fill="#e9cba5" font-size="9" text-anchor="end" font-family="Jost">Amenities L6</text>';
-  s+='<text x="'+(x0-16)+'" y="'+(top+(38-3)*lh)+'" fill="#91a7b8" font-size="9" text-anchor="end" font-family="Jost">Podium</text>';
-  var t=$("#tower");t.setAttribute("viewBox","0 0 "+W+" "+H);t.innerHTML=s;
+  s+='<path d="M243,'+G+' V46" stroke="rgba(200,220,235,.18)" stroke-width="2"/></g>';
+  /* crown greenery */
+  s+='<path d="M140,46 H240 M248,29 H386" stroke="rgba(110,170,110,.8)" stroke-width="4" stroke-linecap="round"/>';
+  /* podium block (left) and lobby base (front) */
+  s+='<path d="M72,'+G+' V712 Q72,705 79,705 H163 V'+G+' Z" fill="rgba(210,222,232,.16)" stroke="rgba(200,220,235,.45)" stroke-width="2.5"/>';
+  s+='<path d="M97,712 V'+G+'" stroke="rgba(200,220,235,.25)" stroke-width="2"/>';
+  s+='<path d="M163,'+G+' V842 Q163,830 175,830 H266 Q279,830 285,846 Q293,862 317,862 H402 V'+G+' Z" fill="rgba(233,203,165,.14)" stroke="rgba(233,203,165,.6)" stroke-width="2.5"/>';
+  s+='<path d="M40,'+(G+1)+' H470" stroke="rgba(200,220,235,.35)" stroke-width="2"/>';
+  /* the level marker */
+  var yy=yb(u.lvl)-LH/2+0.5;
+  s+='<line x1="'+(X1+8)+'" x2="'+(X1+60)+'" y1="'+yy+'" y2="'+yy+'" stroke="#f5e3c9" stroke-width="2.5"/><circle cx="'+(X1+8)+'" cy="'+yy+'" r="5" fill="#f5e3c9"/>';
+  s+='<text x="'+(X1+70)+'" y="'+(yy+15)+'" fill="#f5e3c9" font-size="46" font-family="Jost">Level '+u.lvl+'</text>';
+  s+='<text x="'+(X0-14)+'" y="'+(yb(38)-LH/2+12)+'" fill="#e9cba5" font-size="34" text-anchor="end" font-family="Jost">Amenities 37–38</text>';
+  s+='<text x="62" y="'+(yb(6)-LH/2+12)+'" fill="#e9cba5" font-size="34" text-anchor="end" font-family="Jost">Amenities L6</text>';
+  s+='<text x="62" y="'+(yb(3)-LH/2+12)+'" fill="#91a7b8" font-size="34" text-anchor="end" font-family="Jost">Podium</text>';
+  var t=$("#tower");t.setAttribute("viewBox","-300 14 1060 920");t.setAttribute("preserveAspectRatio","xMidYMid meet");t.innerHTML=s;
 }
 function showUnit(code){
   var u=UBY[code];if(!u)return;
