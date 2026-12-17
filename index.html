@@ -46,12 +46,13 @@ svg{display:block}
 .ni.on{background:linear-gradient(90deg,rgba(43,88,118,.95),rgba(24,60,84,.75));box-shadow:inset 0 0 0 1px rgba(150,190,215,.20),0 6px 18px rgba(0,0,0,.25);color:#fff}
 .ni.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--gold);box-shadow:0 0 12px rgba(233,203,165,.8)}
 .side-foot{margin-top:auto;padding:14px 12px 0;border-top:1px solid var(--line);color:var(--mut);font-size:12px;line-height:1.5}
-.side-foot b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;color:var(--txt2);letter-spacing:.02em}
+.side-foot .sv-lg{display:block;width:150px;height:auto;margin:2px 0 8px;opacity:.92}
 
 #main{min-width:0;padding:22px 26px 34px}
 header{display:flex;align-items:center;gap:22px;margin-bottom:20px}
 .ttl{display:flex;align-items:center;gap:22px;min-width:0}
 .ttl h1{font-family:var(--serif);font-weight:500;font-size:50px;line-height:1;letter-spacing:.01em;color:#f4f6f8}
+.ttl h1 .sv-lg{display:block;height:50px;width:auto}
 .ttl i{width:1px;height:38px;background:rgba(220,230,238,.55)}
 .ttl h2{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1;color:#eef2f5;white-space:nowrap}
 .hd-r{margin-left:auto;display:flex;align-items:center;gap:12px}
@@ -357,7 +358,10 @@ select.dd option{background:#06202f}
   background:linear-gradient(180deg,#0c2a3e,#05192a);box-shadow:0 30px 90px rgba(0,0,0,.6);overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 #bro.in .bw{transform:none}
 .bw-h{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 24px;border-bottom:1px solid var(--line)}
-.bw-h h3{font-family:var(--serif);font-weight:500;font-size:25px}
+.bw-h h3{font-family:var(--serif);font-weight:500;font-size:25px;display:flex;align-items:center;gap:16px}
+.bw-h h3 .sv-lg{height:32px;width:auto;display:block}
+.bw-h h3 i{width:1px;height:28px;background:rgba(220,230,238,.45)}
+#landT td .sv-lg{height:23px;width:auto;display:block}
 .bw-h .pc{font-size:13.5px;color:var(--txt2);margin-left:6px}
 .bw-h .dl{margin-left:auto;display:flex;align-items:center;gap:10px;height:40px;padding:0 18px;border-radius:20px;background:linear-gradient(180deg,#f2dcbc,#d8bb8f);color:#15212c;font-weight:500;font-size:14px;position:relative;overflow:hidden;transition:filter .2s,transform .15s}
 .bw-h .dl:hover{filter:brightness(1.06)}
@@ -423,11 +427,11 @@ select.dd option{background:#06202f}
   <aside id="side">
     <img class="logo" src="logo_prime_white.png" alt="Prime PropTech" draggable="false">
     <nav class="nav" id="nav"></nav>
-    <div class="side-foot"><b>Selvática Residences</b>Costa del Este · Panama</div>
+    <div class="side-foot"><img class="sv-lg" src="logo_selvatica.png" alt="Selvática Residences" draggable="false">Costa del Este · Panama</div>
   </aside>
   <main id="main">
     <header>
-      <div class="ttl"><h1>Selvatica</h1><i></i><h2 id="pgT">Sales</h2></div>
+      <div class="ttl"><h1><img class="sv-lg" src="logo_selvatica.png" alt="Selvática Residences" draggable="false"></h1><i></i><h2 id="pgT">Sales</h2></div>
       <div class="hd-r">
         <label class="search"><svg class="ic" data-i="search"></svg><input id="q" type="text" placeholder="Search clients, units, or deals..." autocomplete="off" spellcheck="false"></label>
         <button class="vt on" id="vGrid" aria-label="Grid view"><svg class="ic" data-i="grid"></svg></button>
@@ -631,7 +635,7 @@ select.dd option{background:#06202f}
 <div id="bro" role="dialog" aria-modal="true" aria-label="Brochure">
   <div class="bw">
     <div class="bw-h">
-      <h3>Selvática Residences · Brochure</h3><span class="pc" id="bPc">1 / 38</span>
+      <h3><img class="sv-lg" src="logo_selvatica.png" alt="Selvática Residences" draggable="false"><i></i>Brochure</h3><span class="pc" id="bPc">1 / 38</span>
       <button class="dl" id="bDl"><svg class="ic" data-i="dl"></svg>Download PDF</button>
       <button class="x" id="bX" aria-label="Close"><svg class="ic" data-i="x"></svg></button>
     </div>
@@ -836,7 +840,7 @@ areaChart("#mArea",[7.4,7,6.6,6.4,7,7.6,7.4,7.2,8.2,9.4,10.8,13.4],1560,"ga2");
   $("#budget").innerHTML=s+'</svg>';
   var lp=[["Ipanema",12480,"72%",468,"3.8%"],["Oceana",8320,"68%",291,"3.5%"],["Aquapoint",5840,"71%",215,"3.7%"],["Selvatica",4960,"70%",184,"3.7%"]];
   $("#landT").innerHTML='<thead><tr><th>Landing Page</th><th class="num">Traffic</th><th class="ctr">Engagement</th><th class="ctr">Conversions</th><th class="ctr">Conversion Rate</th></tr></thead><tbody>'+
-   lp.map(function(r){return '<tr data-s="'+r[0].toLowerCase()+'"><td>'+r[0]+'</td><td class="num">'+fmt(r[1])+'</td><td class="ctr">'+r[2]+'</td><td class="ctr">'+r[3]+'</td><td class="ctr">'+r[4]+'</td></tr>'}).join("")+'</tbody>';
+   lp.map(function(r){return '<tr data-s="'+r[0].toLowerCase()+'"><td>'+(r[0]==="Selvatica"?'<img class="sv-lg" src="logo_selvatica.png" alt="Selvática Residences" draggable="false">':r[0])+'</td><td class="num">'+fmt(r[1])+'</td><td class="ctr">'+r[2]+'</td><td class="ctr">'+r[3]+'</td><td class="ctr">'+r[4]+'</td></tr>'}).join("")+'</tbody>';
 })();
 
 /* ---------------- INVENTORY DATA (price list, cut-off 15 Dec 2026) ---------------- */
