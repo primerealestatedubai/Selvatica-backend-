@@ -538,7 +538,7 @@ select.dd option{background:#06202f}
       <div class="g inv">
         <div class="card rv" style="--i:1" id="mxCard">
           <div class="ch"><h3>Inventory Matrix</h3>
-            <div class="r"><select class="dd" id="layF">
+            <div class="r" style="gap:8px"><button class="ib stF" id="mxSF" aria-label="Filter by status"><svg class="ic" data-i="funnel"></svg></button><select class="dd" id="layF">
               <option value="">All Layouts</option>
               <option value="A">Model A · 1 Bedroom</option>
               <option value="B">Model B · 2 Bedrooms</option>
@@ -567,7 +567,7 @@ select.dd option{background:#06202f}
             <div class="ch"><h3>Unit Register</h3><span class="cnt" id="regC"></span>
               <div class="r" style="gap:4px">
                 <button class="ib" id="regS" aria-label="Search units"><svg class="ic" data-i="search"></svg></button>
-                <button class="ib" id="regF" aria-label="Filter by status"><svg class="ic" data-i="funnel"></svg></button>
+                <button class="ib stF" id="regF" aria-label="Filter by status"><svg class="ic" data-i="funnel"></svg></button>
                 <button class="ib" id="regM" aria-label="More"><svg class="ic" data-i="dots"></svg></button>
               </div></div>
             <div class="reg-w"><table class="reg" id="reg"></table></div>
@@ -1036,9 +1036,9 @@ $("#reg").addEventListener("click",function(e){
 });
 $("#reg").addEventListener("mouseover",function(e){var tr=e.target.closest("tr[data-u]");$$("#mx .cell.hl").forEach(function(c){c.classList.remove("hl")});if(tr){var c=$('#mx .cell[data-u="'+tr.getAttribute("data-u")+'"]');if(c)c.classList.add("hl")}});
 var stCycle=[{av:1,re:1,so:1},{av:1,re:0,so:0},{av:0,re:1,so:0},{av:0,re:0,so:1}],stI=0;
-$("#regF").addEventListener("click",function(){stI=(stI+1)%4;fState=Object.assign({},stCycle[stI]);this.classList.toggle("on",stI>0);applyFilters()});
+$$(".stF").forEach(function(btn){btn.addEventListener("click",function(){stI=(stI+1)%4;fState=Object.assign({},stCycle[stI]);$$(".stF").forEach(function(x){x.classList.toggle("on",stI>0)});applyFilters()})});
 $("#regS").addEventListener("click",function(){$("#q").focus()});
-$("#regM").addEventListener("click",function(){sortK="code";sortD=-1;fState={av:1,re:1,so:1};fLay="";$("#layF").value="";stI=0;$("#regF").classList.remove("on");$("#q").value="";fQ="";applyFilters()});
+$("#regM").addEventListener("click",function(){sortK="code";sortD=-1;fState={av:1,re:1,so:1};fLay="";$("#layF").value="";stI=0;$$(".stF").forEach(function(x){x.classList.remove("on")});$("#q").value="";fQ="";applyFilters()});
 
 /* residence performance + pricing */
 (function(){
@@ -1061,7 +1061,7 @@ $("#regM").addEventListener("click",function(){sortK="code";sortD=-1;fState={av:
 $("#invActs").addEventListener("click",function(e){
   var b=e.target.closest(".btn");if(!b)return;var a=b.getAttribute("data-a"),was=b.classList.contains("sel");
   $$("#invActs .btn").forEach(function(x){x.classList.remove("sel")});
-  fState={av:1,re:1,so:1};stI=0;$("#regF").classList.remove("on");
+  fState={av:1,re:1,so:1};stI=0;$$(".stF").forEach(function(x){x.classList.remove("on")});
   if(!was){
     b.classList.add("sel");
     if(a==="avail"){fState={av:1,re:0,so:0};sortK="code";sortD=1}
